@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Profile Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        
+        :root {
+            --sidebar-width: 60px;
+            --bs-blue: #0d6efd;
+            --bs-gray-200: #e9ecef;
+            --custom-light-gray: #F2F2F2;
+        }
+
+      
+        .dashboard-wrapper {
+            min-height: 100vh;
+        }
+
+        
+        .sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar .nav-link {
+            padding: 12px 0;
+            text-align: center;
+        }
+
+        .sidebar .nav-item.active-group .nav-link {
+            border-left: 3px solid var(--bs-blue);
+            background-color: #2c3034;
+            color: var(--bs-blue) !important;
+        }
+
+       
+        .profile-card-header {
+            height: 120px;
+            position: relative;
+            background-color: var(--bs-gray-200);
+          
+        }
+
+        .profile-img-container {
+            width: 100px;
+            height: 100px;
+            border: 4px solid #fff;
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            z-index: 10;
+        }
+
+        .profile-card-body {
+            padding-top: 65px !important;
+           
+        }
+
+      
+
+      
+        .metric-card.email .card-body {
+            background: linear-gradient(to right, #c7e7fd, #f3fbfe);
+        }
+
+      
+        .metric-card.appointment .card-body {
+            background: linear-gradient(to right, #caf3fd, #f3e5ff);
+        }
+
+      
+        .metric-card.attendance .card-body {
+            background: linear-gradient(to right, #faf9e4, #cbf6e1);
+        }
+
+      
+        .metric-card.invoices .card-body {
+            background: linear-gradient(to right, #f9e9d9, #0ece94);
+        }
+
+        .metric-card.tasks .card-body {
+            background: linear-gradient(to right, #b0c3cf, #f3fefa);
+        }
+
+     
+        .metric-card .card-body h4,
+        .metric-card .card-body p {
+            color: #000000 !important;
+        }
+
+      
+        .tag-badge {
+            font-size: 0.7em;
+            padding: 0.25em 0.5em;
+            font-weight: 500;
+        }
+
+        .tag-red {
+            background-color: #F2F2F2;
+        }
+
+        .tag-yellow {
+            background-color: #F2F2F2;
+            color: #F2F2F2;
+        }
+
+        .tag-blue {
+            background-color: #F2F2F2;
+        }
+
+       
+        .nav-tabs {
+            border-bottom: none;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 0.8rem 1rem;
+        }
+
+        .nav-tabs .nav-link.active {
+            border-bottom-color: var(--bs-blue);
+          
+        }
+
+        .camera-icon i {
+
+            position: relative;
+            top: 5.7rem;
+            padding: 10px;
+            background-color: #c7e7fd;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid #f1f1f1;
+        }
+        
+        
+
+        
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <div class="dashboard-wrapper d-flex">
+        <!-- ============================ SIDEBAR SECTION ============================ -->
+        <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="sidebarOffcanvas"
+            aria-labelledby="sidebarOffcanvasLabel">
+            <div class="offcanvas-header bg-dark d-flex justify-content-between align-items-center"
+                style="height: 60px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                <img style="width: 30px;" src="images/Spark_Logo-removebg-preview 2.png" alt="Logo">
+                <h5 class="offcanvas-title text-white" id="sidebarOffcanvasLabel">Dashboard</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body p-0">
+                <ul class="nav flex-column pt-2">
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Home"><i
+                                class="fas fa-home me-2"></i> Home</a></li>
+                    <li class="nav-item active-group"><a class="nav-link active" href="#" title="People"><i
+                                class="fas fa-users me-2"></i> People</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Schedule"><i
+                                class="fas fa-calendar-alt me-2"></i> Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Sale"><i
+                                class="fas fa-shopping-cart me-2"></i> Sale</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Payment"><i
+                                class="fas fa-credit-card me-2"></i> Payment</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Communication"><i
+                                class="fas fa-comments me-2"></i> Communication</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Report"><i
+                                class="fas fa-chart-bar me-2"></i> Report</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Settings"><i
+                                class="fas fa-cog me-2"></i> Settings</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!--  Sidebar for Large Screens -->
+        <nav class="sidebar bg-dark border-end border-dark d-none d-lg-block">
+            <div class="d-flex justify-content-center align-items-center"
+                style="height: 60px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                <img style="width: 30px;" src="images/Spark_Logo-removebg-preview 2.png" alt="Logo">
+            </div>
+            <ul class="nav flex-column pt-2">
+                <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Home"><i
+                            class="fas fa-home"></i></a></li>
+                <li class="nav-item active-group"><a class="nav-link active" href="#" title="People"><i
+                            class="fas fa-users"></i></a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Schedule"><i
+                            class="fas fa-calendar-alt"></i></a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Sale"><i
+                            class="fas fa-shopping-cart"></i></a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Payment"><i
+                            class="fas fa-credit-card"></i></a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Communication"><i
+                            class="fas fa-comments"></i></a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Report"><i
+                            class="fas fa-chart-bar"></i></a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#" title="Settings"><i
+                            class="fas fa-cog"></i></a></li>
+            </ul>
+        </nav>
+
+        <div class="main-container flex-grow-1 container-fluid min-vh-100">
+            <!-- ============================ HEADER AND NAVBAR SECTION ============================ -->
+            <header
+                class="top-header bg-white shadow-sm border-bottom d-flex justify-content-between align-items-center px-4"
+                style="height: 60px;">
+                <!-- Toggler for Offcanvas Sidebar -->
+                <button class="btn btn-primary d-lg-none me-3" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="input-group rounded overflow-hidden" style="max-width: 300px; background-color: #EEEEEE;">
+
+                    <span class="input-group-text border-0 pe-1" style="background-color: transparent;">
+                        <i class="fas fa-search" style="color: #888888;"></i>
+                    </span>
+
+                    <input type="text" class="form-control border-0 ps-1" placeholder="Search contact"
+                        style="font-size: 0.9rem; background-color: transparent;">
+                </div>
+
+                <ul class="nav align-items-center">
+
+                    <ul class="nav align-items-center">
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Profile"><i class="fas fa-user p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Notes"><i class="fas fa-clipboard p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Communication"><i class="fas fa-comment-dots p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Workouts"><i class="fas fa-dumbbell p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Attendance"><i class="fas fa-calendar-alt p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-dark px-2" href="#"
+                                title="Invoice"><i class="fas fa-file-invoice p-2 rounded"
+                                    style="background-color: #d8e5f8; color: #1e87f0 !important;"></i></a></li>
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Ranks"><i class="fas fa-trophy p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Settings"><i class="fas fa-cog p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Notifications"><i class="fas fa-bell p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+
+                        <li class="nav-item d-none d-md-block"><a class="nav-link text-secondary px-2" href="#"
+                                title="Help"><i class="fas fa-info-circle p-2 rounded"
+                                    style="background-color: #e4e1e1;"></i></a></li>
+
+                    </ul>
+
+                    <li class="nav-item dropdown ms-2">
+                        <a class="nav-link text-dark d-flex align-items-center gap-2" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+
+                            <img src="images/profile.png.png" class="rounded" style="width: 40px;"
+                                alt="Profile Picture">
+
+                            <div class="d-none d-md-flex flex-column lh-1 text-start">
+                                <span class="fw-medium mb-1" style="font-size: 0.9rem;">Savannah Nguyen</span>
+                                <small class="text-muted">Admin</small>
+                            </div>
+                            <i class="fas fa-caret-down me-2 mb-3 mx-1"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end ">
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Sign Out</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </header>
+            <div class="p-4">
+                <div class="row g-4">
+                    <div class="col-12 col-lg-3">
+                        <!-- ============================ PROFILE CARD SECTION ============================ -->
+                        <div class="card shadow-sm mb-4 border-0 rounded-3">
+                            <div class="profile-card-header position-relative d-inline-block w-100">
+                                <img src="images/profile.png.png" class="img-fluid rounded-3" alt="Profile">
+                                <a href="#" class=" camera-icon  position-absolute bottom-0 end-0  mb-2 me-2  ">
+                                    <i class="fas fa-camera text-primary rounded-circle"></i>
+                                </a>
+                            </div>
+
+                            <div class="card-body profile-card-body pb-3 p-1">
+
+                                <h5 class="card-title text-center mt-5 fs-5 fw-bold">Max Hollaway</h5>
+                                <button
+                                    class="btn btn-primary p-1 w-100 d-flex align-items-center justify-content-center mt-3"
+                                    mt-1 type="button">
+
+                                    <i style="font-size: 14px;" class="fas fa-hand-pointer me-2"></i>
+                                    Quick Actions
+                                </button>
+
+
+                                <div class="row g-2 mb-4 mt-3">
+
+                                    <div class="col-6 ">
+                                        <button class="btn btn-light border w-100 d-flex align-items-center py-2">
+
+                                            <i style="font-size: 13px;"
+                                                class="fas fa-credit-card me-2 text-primary"></i>
+
+                                            <small style="font-size: 12px;" class="text-primary">Add Credit</small>
+                                        </button>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <button
+                                            class="btn btn-light border w-100 d-flex align-items-center justify-content-start py-2">
+
+                                            <i style="font-size: 13px;" class="fas fa-running me-2 text-primary"></i>
+
+                                            <small style="font-size: 11px;" class="text-primary">Create Workout</small>
+                                        </button>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <button
+                                            class="btn btn-light border w-100 d-flex align-items-center justify-content-start py-2">
+
+                                            <i style="font-size: 13px;" class="fas fa-heartbeat me-2 text-primary"></i>
+
+                                            <small style="font-size: 12px;" class="text-primary">Show Fitness</small>
+                                        </button>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <button
+                                            class="btn btn-light border w-100 d-flex align-items-center justify-content-start py-2">
+
+                                            <i style="font-size: 13px;" class="fas fa-print me-2 text-primary"></i>
+
+                                            <small style="font-size: 12px;" class="text-primary">Bar Code Print</small>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ============================ PERSONAL INFO PANEL ============================ -->
+                        <div class="card shadow-sm mb-5 border-0 rounded-3">
+                            <div
+                                class="card-header bg-white fw-semibold d-flex align-items-center text-dark border-bottom-0">
+
+                                <i class="fas fa-caret-down me-2"></i>
+
+                                <span class="small text-uppercase">Personal Info</span>
+                            </div>
+
+                            <div class="card-body small pt-0 mt-3" style="font-size: 0.85rem;">
+                                <div class="mb-3 d-flex justify-content-between">
+                                    <h6 class="small text-uppercase text-muted fw-semibold mb-0"
+                                        style="font-size: 0.75rem;">Pronunciation</h6>
+                                    <i class="fas fa-volume-up"></i>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+
+                                    <span class="small text-uppercase text-muted fw-semibold">Using Student App</span>
+
+                                    <div class="d-flex align-items-center gap-2">
+
+                                        <i class="far fa-window-restore text-dark"></i>
+
+                                        <p class="mb-0 fw-bold text-dark">No</p>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 d-flex justify-content-between">
+                                    <h6 class="small text-uppercase text-muted fw-semibold mb-0"
+                                        style="font-size: 0.75rem;">Mobile Phone</h6>
+                                    <p class="mb-0 d-flex justify-content-start align-items-center gap-2">
+                                        <i class="fas fa-mobile-alt text-dark"></i>
+
+                                        <span class="fw-bold">(473) 555-0927</span>
+                                    </p>
+                                </div>
+
+                                <div class="mb-3 d-flex justify-content-between">
+                                    <h6 class="small text-uppercase text-muted fw-semibold mb-0"
+                                        style="font-size: 0.75rem;">Mobile Phone #2</h6>
+                                    <p class="mb-0 text-primary"><i
+                                            class="fas fa-plus me-1 bg-primary text-light rounded-circle"></i> Add new
+                                        Phone</p>
+                                </div>
+
+                                <div class="mb-3 d-flex justify-content-between">
+                                    <h6 class="small text-uppercase text-muted fw-semibold mb-0"
+                                        style="font-size: 0.75rem;">Email Address</h6>
+                                    <p class="mb-0 d-flex align-items-center gap-2 fw-bold">
+                                        <i class="far fa-envelope text-dark"></i>
+
+                                        izzy@gmail.com
+                                    </p>
+                                </div>
+
+                                <div class="mb-4 d-flex justify-content-between">
+                                    <h6 class="small text-uppercase text-muted fw-semibold mb-0"
+                                        style="font-size: 0.75rem;">Email Address #2</h6>
+                                    <p class="mb-0 text-primary"><i
+                                            class="fas fa-plus me-1 bg-primary text-light rounded-circle"></i> Add new
+                                        Email</p>
+                                </div>
+
+                                <h6 class="small text-uppercase text-muted fw-semibold  align-items-center mb-2 d-flex justify-content-between"
+                                    style="font-size: 0.80rem;">
+                                    <div>
+                                        <i class="fas fa-caret-down me-1"></i> Tags
+                                    </div>
+                                    <i class="fas fa-plus text-primary"></i>
+
+
+                                </h6>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="tag-badge tag-red text-dark rounded me-1 mb-1 p-1"><i
+                                            class="fas fa-tag me-1 text-gray"></i>Samurai-focus</span>
+                                    <span class="tag-badge tag-yellow rounded text-dark me-1 mb-1"><i
+                                            class="fas fa-tag me-1 text-gray"></i>attended-appointment</span>
+                                    <span class="tag-badge tag-blue text-dark rounded me-1 mb-1"><i
+                                            class="fas fa-tag me-1 text-gray"></i>sought-info</span>
+                                    <span class="tag-badge tag-red text-dark rounded me-1 mb-1"><i
+                                            class="fas fa-tag me-1 text-gray"></i>interested-in-bjj</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-9">
+
+                        <div class="bg-white p-1 rounded-3 shadow-sm mb-4">
+                            <ul class="nav nav-tabs flex-nowrap overflow-auto" id="memberTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link text-muted fw-medium"
+                                        data-bs-toggle="tab"><i class="fas fa-user me-2"></i>Profile</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link text-muted fw-medium"
+                                        data-bs-toggle="tab"><i class="fas fa-sticky-note me-2"></i>Notes</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link text-muted fw-medium"
+                                        data-bs-toggle="tab"><i class="fas fa-comments me-2"></i>Communication</button>
+                                </li>
+                                <li class="nav-item" role="presentation"><button class="nav-link text-muted fw-medium"
+                                        data-bs-toggle="tab"><i class="fas fa-dumbbell me-2"></i>Workouts</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link text-muted fw-medium"
+                                        data-bs-toggle="tab"><i class="fas fa-chart-line me-2"></i>Attendance</button>
+                                </li>
+                                <li class="nav-item" role="presentation"><button
+                                        class="nav-link active text-primary fw-semibold" data-bs-toggle="tab"><i
+                                            class="fas fa-file-invoice-dollar me-2"></i>Invoice</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link text-muted fw-medium"
+                                        data-bs-toggle="tab"><i class="fas fa-trophy me-2"></i>Ranks</button></li>
+                            </ul>
+                        </div>
+
+                        <!-- ============================ METRIC CARDS SECTION ============================ -->
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="invoice" role="tabpanel">
+
+                                <div class="row g-3 mb-4 row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-5">
+
+                                    <div class="col">
+                                        <div
+                                            class="card metric-card email shadow-sm border-0 rounded-3 overflow-hidden">
+                                            <div class="d-flex justify-content-between align-items-center bg-light ">
+                                                <div
+                                                    class="card-header bg-light text-muted fw-medium small p-2 px-3 border-bottom">
+                                                    Email Sent</div>
+                                                <i class="far fa-envelope text-dark px-2"></i>
+                                            </div>
+                                            <div
+                                                class="card-body d-flex justify-content-between align-items-center p-3">
+                                                <h4 class="mb-0 fw-bold fs-4">6</h4>
+                                                <div class="text-end" style="font-size: 0.7rem;">
+                                                    <p class="mb-0">Sent: 6</p>
+                                                    <p class="mb-0">Failed: 0</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <div
+                                            class="card metric-card appointment shadow-sm border-0 rounded-3 overflow-hidden">
+                                            <div class="d-flex justify-content-between align-items-center bg-light ">
+                                                <div
+                                                    class="card-header bg-light text-muted fw-medium small p-0 px-3 border-bottom">
+                                                    Appointment Booked</div>
+                                                <i class="fas fa-calendar-check px-2"></i>
+                                            </div>
+                                            <div
+                                                class="card-body d-flex justify-content-between align-items-center p-3">
+                                                <h4 class="mb-0 fw-bold fs-4">0</h4>
+                                                <div class="text-end" style="font-size: 0.7rem;">
+                                                    <p class="mb-0">Booked: 0</p>
+                                                    <p class="mb-0">No Show: 0</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <div
+                                            class="card metric-card attendance shadow-sm border-0 rounded-3 overflow-hidden">
+                                            <div class="d-flex justify-content-between align-items-center bg-light ">
+                                                <div
+                                                    class="card-header bg-light text-muted fw-medium small p-1 px-2 border-bottom">
+                                                    Total Attendance</div>
+                                                <i class="fas fa-user-check px-2"></i>
+                                            </div>
+                                            <div
+                                                class="card-body d-flex justify-content-between align-items-center p-3">
+                                                <h4 class="mb-0 fw-bold fs-4">81</h4>
+                                                <div class="text-end" style="font-size: 0.7rem;">
+                                                    <p class="mb-0">Last 7 Days: 3</p>
+                                                    <p class="mb-0">Last 30 Days: 21</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <div
+                                            class="card metric-card attendance shadow-sm border-0 rounded-3 overflow-hidden">
+                                            <div class="d-flex justify-content-between align-items-center bg-light ">
+                                                <div
+                                                    class="card-header bg-light text-muted fw-medium small p-2 px-3 border-bottom">
+                                                    Tasks</div>
+                                                <i class="fas fa-tasks px-2"></i>
+                                            </div>
+                                            <div
+                                                class="card-body d-flex justify-content-between align-items-center p-3">
+                                                <h4 class="mb-0 fw-bold fs-4">3</h4>
+                                                <div class="text-end" style="font-size: 0.7rem;">
+                                                    <p class="mb-0">Last 7 Days: 3</p>
+                                                    <p class="mb-0">Last 30 Days: 21</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <div
+                                            class="card metric-card email shadow-sm border-0 rounded-3 overflow-hidden">
+                                            <div class="d-flex justify-content-between align-items-center bg-light ">
+                                                <div
+                                                    class="card-header bg-light text-muted fw-medium small p-2 px-3 border-bottom">
+                                                    Invoices</div>
+                                                <i class="fas fa-file-invoice px-2"></i>
+                                            </div>
+                                            <div
+                                                class="card-body d-flex justify-content-between align-items-center p-3">
+                                                <h4 class="mb-0 fw-bold fs-4">3</h4>
+                                                <div class="text-end" style="font-size: 0.7rem;">
+                                                    <p class="mb-0">Completed: 3</p>
+                                                    <p class="mb-0">Overdue: 3</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                
+                                <!-- ============================ CONTRACTS / MEMBERSHIP TABLE ============================ -->
+                                <div class="card shadow-sm border-0 rounded-3">
+                                    <div class="d-flex justify-content-between align-items-center bg-white p-3 border-bottom flex-wrap">
+                                        <div>
+                                            <h5 class="mb-0 fw-semibold text-dark fw-bold text-uppercase small" style="font-size: 0.90rem;">Contracts/Membership/Recurring Payments</h5>
+                                            <p class="mb-0 fw-semibold text-gray fw-bold text-uppercase small mt-1" style="font-size: 0.70rem;">Watch Video: Recurring Payments/Meberships</p>
+                                        </div>
+                                        
+                                        <button class="btn btn-primary btn-sm fw-medium px-3 mt-2 mt-sm-0"><i class="fas fa-plus me-1"></i> Add Membership</button>
+                                    </div>
+                                    
+                                    <div class="card-body p-0 border-top mt-3">
+                                        <div class="table-responsive">
+                                            <table class="table align-middle mb-0" style="font-size: 0.85rem;">
+                                                <thead class="bg-light">
+                                                    <tr class="text-uppercase text-muted" style="font-size: 0.75rem;">
+                                                        <th class="py-2 text-center" style="width: 50px;">
+                                                            
+                                                            All 
+                                                            
+                                                        </th>
+                                                        <th class="py-2 text-center">Actions</th>
+                                                        <th class="py-2 text-center">Active</th>
+                                                        <th class="py-2" style="min-width: 180px;">Membership</th>
+                                                        <th class="py-2">Membership Notes</th>
+                                                        <th class="py-2 text-center">Starts</th>
+                                                        <th class="py-2 text-center">Expires</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <input class="form-check-input" type="checkbox" value="" aria-label="Select row">
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle small" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                    Actions
+                                                                </button>
+                                                                <ul class="dropdown-menu">
+                                                                    <li><a class="dropdown-item small" href="#">View Contract</a></li>
+                                                                    <li><a class="dropdown-item small" href="#">Pause</a></li>
+                                                                    <li><a class="dropdown-item small text-danger" href="#">Cancel</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center"><i class="fas fa-cloud-upload-alt text-warning"></i></td>
+                                                        <td>
+                                                            <strong class="text-dark fw-4">SIT Membership Limited</strong>
+                                                            <div class="text-muted small"></div>
+                                                        </td>
+                                                        <td class="text-muted">-</td>
+                                                        <td class="text-center">12/31/2024</td>
+                                                        <td class="text-center text-muted">-</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td class="text-center"><input class="form-check-input" type="checkbox" value="" aria-label="Select row"></td>
+                                                        <td class="text-center">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle small" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+                                                                <ul class="dropdown-menu">
+                                                                    <li><a class="dropdown-item small" href="#">View Contract</a></li>
+                                                                    <li><a class="dropdown-item small" href="#">Pause</a></li>
+                                                                    <li><a class="dropdown-item small text-danger" href="#">Cancel</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center"><i class="fas fa-check text-success"></i></td>
+                                                        <td><strong class="text-dark fw-4">SIT Membership Limited</strong><div class="text-primary fw-medium mt-1">Amanda Nunes Bruce lee Dustin Porier</div></td>
+                                                        <td class="text-muted">-</td>
+                                                        <td class="text-center">12/31/2024</td>
+                                                        <td class="text-center text-muted">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center"><input class="form-check-input" type="checkbox" value="" aria-label="Select row"></td>
+                                                        <td class="text-center">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle small" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+                                                                <ul class="dropdown-menu">
+                                                                    <li><a class="dropdown-item small" href="#">View Contract</a></li>
+                                                                    <li><a class="dropdown-item small" href="#">Pause</a></li>
+                                                                    <li><a class="dropdown-item small text-danger" href="#">Cancel</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center"><i class="fas fa-check text-success"></i></td>
+                                                        <td><strong class="text-dark fw-4">SIT Membership Limited</strong><div class="text-primary fw-medium mt-1">Amanda Nunes Bruce lee Dustin Porier</div></td> 
+                                                        <td class="text-muted">-</td>
+                                                        <td class="text-center">12/31/2024</td>
+                                                        <td class="text-center text-muted">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center"><input class="form-check-input" type="checkbox" value="" aria-label="Select row"></td>
+                                                        <td class="text-center">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle small" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+                                                                <ul class="dropdown-menu">
+                                                                    <li><a class="dropdown-item small" href="#">View Contract</a></li>
+                                                                    <li><a class="dropdown-item small" href="#">Pause</a></li>
+                                                                    <li><a class="dropdown-item small text-danger" href="#">Cancel</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center"><i class="fas fa-check text-success"></i></td>
+                                                        <td><strong class="text-dark fw-4">SIT Membership Limited</strong><div class="text-primary fw-medium mt-1">Amanda Nunes Bruce lee Dustin Porier</div></td> 
+                                                        <td class="text-muted">-</td>
+                                                        <td class="text-center">12/31/2024</td>
+                                                        <td class="text-center text-muted">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center"><input class="form-check-input" type="checkbox" value="" aria-label="Select row"></td>
+                                                        <td class="text-center">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle small" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+                                                                <ul class="dropdown-menu">
+                                                                    <li><a class="dropdown-item small" href="#">View Contract</a></li>
+                                                                    <li><a class="dropdown-item small" href="#">Pause</a></li>
+                                                                    <li><a class="dropdown-item small text-danger" href="#">Cancel</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center"><i class="fas fa-check text-success"></i></td>
+                                                        <td><strong class="text-dark fw-4">SIT Membership Limited</strong><div class="text-primary fw-medium mt-1">Amanda Nunes Bruce lee Dustin Porier</div></td> 
+                                                        <td class="text-muted">-</td>
+                                                        <td class="text-center">12/31/2024</td>
+                                                        <td class="text-center text-muted">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center"><input class="form-check-input" type="checkbox" value="" aria-label="Select row"></td>
+                                                        <td class="text-center">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle small" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+                                                                <ul class="dropdown-menu">
+                                                                    <li><a class="dropdown-item small" href="#">View Contract</a></li>
+                                                                    <li><a class="dropdown-item small" href="#">Pause</a></li>
+                                                                    <li><a class="dropdown-item small text-danger" href="#">Cancel</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center"><i class="fas fa-check text-success"></i></td>
+                                                        <td><strong class="text-dark fw-4">SIT Membership Limited</strong><div class="text-primary fw-medium mt-1">Amanda Nunes Bruce lee Dustin Porier</div></td> 
+                                                        <td class="text-muted">-</td>
+                                                        <td class="text-center">12/31/2024</td>
+                                                        <td class="text-center text-muted">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center"><input class="form-check-input" type="checkbox" value="" aria-label="Select row"></td>
+                                                        <td class="text-center">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle small" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+                                                                <ul class="dropdown-menu">
+                                                                    <li><a class="dropdown-item small" href="#">View Contract</a></li>
+                                                                    <li><a class="dropdown-item small" href="#">Pause</a></li>
+                                                                    <li><a class="dropdown-item small text-danger" href="#">Cancel</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center"><i class="fas fa-check text-success"></i></td>
+                                                        <td><strong class="text-dark fw-4">SIT Membership Limited</strong><div class="text-primary fw-medium mt-1">Amanda Nunes Bruce lee Dustin Porier</div></td> 
+                                                        <td class="text-muted">-</td>
+                                                        <td class="text-center">12/31/2024</td>
+                                                        <td class="text-center text-muted">-</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            
+                                            </div>
+
+                                        <nav class="p-3 mt-3">
+                                            <ul class="pagination pagination-sm justify-content-center mb-0">
+                                                <li class="page-item disabled"><a class="page-link" href="#">Prev</a></li>
+                                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                                <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+                                                <li class="page-item"><a class="page-link" href="#">10</a></li>
+                                                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                                            </ul>
+                                        </nav>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+    <!-- ============================ SCRIPTS ============================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
